@@ -17,12 +17,18 @@ try{
 これ無くして手形は語れない。
  */
     const {transDunamis,arche, Mneme:{hyloTipos, cascade}} = self.require("SrcBarn/DatumOvule.js");
-    const skia = new Set()
-    const eidolon = new Map();
+    const skia = new Set();//待ち合わせの影: [待つ方, 待たれる方]
+    const eidolon = new Map();//読み込み中の写し: path => Promise
+    const isOuroboros = (mu, telos, khora = new Set()) => {
+        if(mu === telos) return true;
+        if(khora.has(mu)) return false;
+        khora.add(mu);
+        return [...skia].some(([a,b]) => a === mu && isOuroboros(b,telos,khora));
+    };
 
     const tropos = async dunamis =>{
         const {path} = dunamis;
-        //if(eidolon.has(path)) return await eidolon.get(path);
+        if(eidolon.has(path)) return await eidolon.get(path);
 
         const apply = (fn, thisArg, args) => {
             if (thisArg === globalThis) thisArg = null;
@@ -47,27 +53,30 @@ try{
                 : _=>morphe.default;
             return Object.assign(hyle,morphe);
         }();
-        //eidolon.set(path,kinesis);
-        return await kinesis;
+        eidolon.set(path,kinesis);
+        try{return await kinesis}
+        finally{eidolon.delete(path)}
     }
     const syzygy = async hyle => {
         const isDunamis = typeof hyle !== "string";
         const khora = isDunamis? [hyle]: cascade(hyle,false);
+        const ousia = isDunamis? null: transDunamis()(hyle)?.path;
         for (const [mu, kytos] of khora.entries()){
             const dunamis = transDunamis()(kytos);
             if(!dunamis){
-                console.warn("syzygy: invalid dunamis", dunamis);
+                console.warn("syzygy: invalid dunamis", kytos);
                 continue;
             }
-            const {name} = dunamis;
-            if(skia.has(name)){
-                console.warn('DOUBLE ENTER',name, [...skia]);
+            const {name,path} = dunamis;
+            if(ousia && eidolon.has(path) && isOuroboros(path,ousia)){
+                console.warn('DOUBLE ENTER',name, [...eidolon.keys()]);
                 continue;
             }
-            skia.add(name);
+            const morphe = [ousia,path];
+            skia.add(morphe);
             try{khora[mu] = await tropos(dunamis)}
             //catch (e){new Notice(e.message);throw new Error(e)}
-            finally {skia.delete(name)}
+            finally {skia.delete(morphe)}
         }
         if(!isDunamis)Object.assign(khora, {dunamis: transDunamis()(hyle)});
         return isDunamis? khora.shift():khora;
