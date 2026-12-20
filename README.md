@@ -1,7 +1,7 @@
 ---
 日付: 2026-08-28T15:38:23+09:00
 とき: 2026-08-30T14:23:02+09:00
-通り名: Welcome ― Personal Knowledge μονσική
+通り名: Welcome ― Personal Knowledge μουσική
 tags:
   - inDex
   - iDea
