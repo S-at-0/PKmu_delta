@@ -47,6 +47,10 @@ try{
         const kinesis = async function(){
             const morphe = await self.require
                 .import(dunamis.path)
+                .catch(e=>{
+                    console.error("syzygy: import aborted:", dunamis.path, e);
+                    throw e;
+                })
                 .then(x=>new Proxy(x,{get}))
             const hyle = typeof morphe.default === 'function'
                 ? morphe.default

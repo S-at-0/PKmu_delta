@@ -15,5 +15,9 @@ try{
     if(!noesis)dv.span("⚠️眺めがありません")
     else await syzygy(noesis)
         .then(f=>f.call(dv,noema))
-        .catch(e =>{new Notice(e.message); throw new Error(e)});
+        .catch(e =>{
+            new Notice(e.message);
+            console.error("khoroScope aborted:", input, e);
+            throw e;
+        });
 } finally{syzygy.isReady = true}
