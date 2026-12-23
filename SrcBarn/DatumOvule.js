@@ -100,8 +100,12 @@ const transDunamis = isKhorai => hyle => {
     }
 };
 const kataStasis = khorai => async hyle =>{//TODO mintStampと入れ替え
-    const kytos = setTimeout(_=>{throw new Error("getting TFile timeout")},500);
-    while(!transDunamis()(hyle)) await sleep(5); clearTimeout(kytos);
+    const telos = Date.now() + 5000;
+    while(!transDunamis()(hyle)){
+        if(Date.now() > telos)
+            throw new Error("getting TFile timeout: " + (hyle?.path ?? hyle));
+        await sleep(5);
+    }
     if(!khorai) return transDunamis()(hyle);
 
     let noesis;
@@ -175,7 +179,7 @@ const Melete = {
             const candDir = folders
                 .slice(0, i + 1)
                 .join("/");
-            if (!transDunamis()(candDir) instanceof obsidian.TFolder)
+            if (!app.vault.getFolderByPath(candDir))
                 await app.vault.createFolder(candDir);
         }
         await app.fileManager.renameFile(targDos, targPath);
