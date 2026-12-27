@@ -1,5 +1,5 @@
 {
-  "version": "4.1.1",
+  "version": "4.5.1",
   "templates": {
     "common": {
       "main": "通り名",
@@ -34,6 +34,8 @@
     "explorer": {
       "enabled": true,
       "sort": true,
+      "folderTitles": false,
+      "indexNoteName": "index.md",
       "templates": {
         "main": "",
         "fallback": ""
@@ -76,6 +78,7 @@
     },
     "suggest": {
       "enabled": true,
+      "insertAlias": true,
       "templates": {
         "main": "",
         "fallback": ""

@@ -1,0 +1,575 @@
+{
+  "choices": [
+    {
+      "id": "9f22332a-39e6-432c-9fb3-fa459937b7e5",
+      "name": "筆先仕物",
+      "type": "Multi",
+      "command": false,
+      "choices": [
+        {
+          "id": "92c0f1bb-ddbd-48be-82b7-c4793e92e4eb",
+          "name": "仕訳",
+          "type": "Capture",
+          "command": true,
+          "appendLink": false,
+          "captureTo": "{{value:path}}",
+          "captureToActiveFile": true,
+          "createFileIfItDoesntExist": {
+            "enabled": false,
+            "createWithTemplate": true,
+            "template": "SrcBarn/付け型/検見所.md"
+          },
+          "format": {
+            "enabled": true,
+            "format": "### 見出し分け\n{{value:eidos}}"
+          },
+          "insertAfter": {
+            "enabled": true,
+            "after": "# 仕訳所",
+            "insertAtEnd": true,
+            "considerSubsections": true,
+            "createIfNotFound": false,
+            "createIfNotFoundLocation": "top",
+            "inline": false,
+            "replaceExisting": false,
+            "blankLineAfterMatchMode": "auto",
+            "promptHeading": false
+          },
+          "prepend": false,
+          "task": false,
+          "openFileInNewTab": {
+            "enabled": false,
+            "direction": "vertical",
+            "focus": true
+          },
+          "openFile": false,
+          "openFileInMode": "default",
+          "fileOpening": {
+            "location": "tab",
+            "direction": "vertical",
+            "focus": true,
+            "mode": "default"
+          },
+          "activeFileWritePosition": "cursor",
+          "captureToCanvasNodeId": "",
+          "insertBefore": {
+            "enabled": false,
+            "before": "",
+            "createIfNotFound": false,
+            "createIfNotFoundLocation": "top"
+          }
+        },
+        {
+          "id": "602c7093-8a33-4601-a2a7-be2c5864985d",
+          "name": "検見言葉付け",
+          "type": "Capture",
+          "command": false,
+          "appendLink": false,
+          "captureTo": "{{value:hyle}}",
+          "captureToActiveFile": false,
+          "captureToCanvasNodeId": "",
+          "activeFileWritePosition": "cursor",
+          "createFileIfItDoesntExist": {
+            "enabled": false,
+            "createWithTemplate": false,
+            "template": ""
+          },
+          "format": {
+            "enabled": true,
+            "format": "!{{value:tropoKytos}}\n"
+          },
+          "insertAfter": {
+            "enabled": true,
+            "after": "### 使い言葉",
+            "insertAtEnd": true,
+            "considerSubsections": true,
+            "createIfNotFound": true,
+            "createIfNotFoundLocation": "bottom",
+            "inline": false,
+            "replaceExisting": false,
+            "blankLineAfterMatchMode": "auto"
+          },
+          "newLineCapture": {
+            "enabled": false,
+            "direction": "below"
+          },
+          "prepend": false,
+          "task": false,
+          "openFile": false,
+          "fileOpening": {
+            "location": "tab",
+            "direction": "vertical",
+            "focus": true,
+            "mode": "default"
+          },
+          "templater": {
+            "afterCapture": "none"
+          },
+          "openFileInNewTab": {
+            "enabled": false,
+            "direction": "vertical",
+            "focus": true
+          },
+          "openFileInMode": "default"
+        }
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "3e5be239-a485-464a-b781-dfe92257d709",
+      "name": "型付",
+      "type": "Macro",
+      "command": false,
+      "runOnStartup": false,
+      "macro": {
+        "name": "型付",
+        "id": "18582f79-25b7-4cfc-90a6-7e7740292b75",
+        "commands": [
+          {
+            "name": "DossierSilex::kataArtisis::方付け",
+            "type": "UserScript",
+            "id": "68fb4b2e-d43a-4661-8ce9-17659495da8c",
+            "path": "SrcBarn/DossierSilex.js",
+            "settings": {}
+          },
+          {
+            "name": "型付け",
+            "type": "NestedChoice",
+            "id": "38311a31-90c5-441e-96d1-adaa924fc821",
+            "choice": {
+              "id": "e06c9559-bf54-462d-998b-c66803f9ab36",
+              "name": "型付け",
+              "type": "Template",
+              "command": false,
+              "templatePath": "SrcBarn/付け型/付け型.md",
+              "fileNameFormat": {
+                "enabled": true,
+                "format": "{{value:hyle}}"
+              },
+              "folder": {
+                "enabled": false,
+                "folders": [],
+                "chooseWhenCreatingNote": false,
+                "createInSameFolderAsActiveFile": false,
+                "chooseFromSubfolders": false
+              },
+              "appendLink": false,
+              "openFile": false,
+              "fileOpening": {
+                "location": "tab",
+                "direction": "vertical",
+                "mode": "default",
+                "focus": true
+              },
+              "fileExistsBehavior": {
+                "kind": "apply",
+                "mode": "appendBottom"
+              }
+            }
+          },
+          {
+            "name": "DossierSilex::kataArtisis::片付け",
+            "type": "UserScript",
+            "id": "9584f011-cce1-4df1-b172-ee8aeb5ab385",
+            "path": "SrcBarn/DossierSilex.js",
+            "settings": {}
+          }
+        ]
+      },
+      "isDndShadowItem": true
+    },
+    {
+      "id": "d9b417ec-5952-417f-87e5-c46c66bb1417",
+      "name": "見所付け",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "name": "見所付け",
+        "id": "12d05d26-21b0-4fa2-b03f-b346932a37d2",
+        "commands": [
+          {
+            "name": "isTurret",
+            "type": "NestedChoice",
+            "id": "070f13db-ef20-4060-94fa-23c3fe93ac11",
+            "choice": {
+              "id": "9242c7be-e6dc-4908-a3dd-0c63a2a0e8b5",
+              "name": "isTurret",
+              "type": "Capture",
+              "command": false,
+              "appendLink": false,
+              "captureTo": "",
+              "captureToActiveFile": true,
+              "captureToCanvasNodeId": "",
+              "activeFileWritePosition": "bottom",
+              "createFileIfItDoesntExist": {
+                "enabled": false,
+                "createWithTemplate": false,
+                "template": ""
+              },
+              "format": {
+                "enabled": true,
+                "format": "```js quickadd\nthis.variables.isTurret = await app.vault\n    .read(app.workspace.getActiveFile())\n    .then(t=>t.includes(\"### 中身\"))\nreturn \"\"\n```"
+              },
+              "insertAfter": {
+                "enabled": false,
+                "after": "",
+                "insertAtEnd": false,
+                "considerSubsections": false,
+                "createIfNotFound": false,
+                "createIfNotFoundLocation": "top",
+                "inline": false,
+                "replaceExisting": false,
+                "blankLineAfterMatchMode": "auto"
+              },
+              "newLineCapture": {
+                "enabled": false,
+                "direction": "below"
+              },
+              "prepend": false,
+              "task": false,
+              "openFile": false,
+              "fileOpening": {
+                "location": "tab",
+                "direction": "vertical",
+                "mode": "default",
+                "focus": true
+              },
+              "templater": {
+                "afterCapture": "none"
+              },
+              "insertBefore": {
+                "enabled": false,
+                "before": "",
+                "createIfNotFound": false,
+                "createIfNotFoundLocation": "top"
+              }
+            }
+          },
+          {
+            "name": "If $isTurret is truthy",
+            "type": "Conditional",
+            "id": "f0b8a124-faad-4f49-9571-a3cc9459b309",
+            "condition": {
+              "mode": "variable",
+              "variableName": "isTurret",
+              "operator": "isTruthy",
+              "valueType": "boolean"
+            },
+            "thenCommands": [
+              {
+                "name": "中身",
+                "type": "NestedChoice",
+                "id": "cff7938b-0266-4c54-801b-6b491d8126fd",
+                "choice": {
+                  "id": "2895b14d-91a3-4d4f-9b03-58fc5835c59b",
+                  "name": "中身",
+                  "type": "Capture",
+                  "command": false,
+                  "appendLink": false,
+                  "copyLinkToClipboard": false,
+                  "captureTo": "",
+                  "captureToActiveFile": true,
+                  "captureToCanvasNodeId": "",
+                  "activeFileWritePosition": "cursor",
+                  "createFileIfItDoesntExist": {
+                    "enabled": false,
+                    "createWithTemplate": false,
+                    "template": ""
+                  },
+                  "format": {
+                    "enabled": true,
+                    "format": "> [!quote] {{value:見所}}\n> "
+                  },
+                  "insertAfter": {
+                    "enabled": true,
+                    "after": "### 中身",
+                    "insertAtEnd": true,
+                    "considerSubsections": true,
+                    "createIfNotFound": false,
+                    "createIfNotFoundLocation": "top",
+                    "inline": false,
+                    "replaceExisting": false,
+                    "blankLineAfterMatchMode": "auto",
+                    "promptHeading": false
+                  },
+                  "insertBefore": {
+                    "enabled": false,
+                    "before": "",
+                    "createIfNotFound": false,
+                    "createIfNotFoundLocation": "top"
+                  },
+                  "newLineCapture": {
+                    "enabled": false,
+                    "direction": "below"
+                  },
+                  "prepend": false,
+                  "task": false,
+                  "openFile": false,
+                  "fileOpening": {
+                    "location": "tab",
+                    "direction": "vertical",
+                    "mode": "default",
+                    "focus": true
+                  },
+                  "templater": {
+                    "afterCapture": "none"
+                  }
+                }
+              }
+            ],
+            "elseCommands": [
+              {
+                "name": "見所",
+                "type": "NestedChoice",
+                "id": "66368107-1287-4a47-b7de-f0fcdd3de36c",
+                "choice": {
+                  "id": "8b82712c-e4da-42df-bd54-0b88508df4e2",
+                  "name": "見所",
+                  "type": "Capture",
+                  "command": false,
+                  "appendLink": false,
+                  "copyLinkToClipboard": false,
+                  "captureTo": "",
+                  "captureToActiveFile": true,
+                  "captureToCanvasNodeId": "",
+                  "activeFileWritePosition": "cursor",
+                  "createFileIfItDoesntExist": {
+                    "enabled": false,
+                    "createWithTemplate": false,
+                    "template": ""
+                  },
+                  "format": {
+                    "enabled": true,
+                    "format": "> [!{{VALUE:quote,info,note,tip,warning,error,danger}}] {{value:見所}}\n> "
+                  },
+                  "insertAfter": {
+                    "enabled": false,
+                    "after": "",
+                    "insertAtEnd": false,
+                    "considerSubsections": false,
+                    "createIfNotFound": false,
+                    "createIfNotFoundLocation": "top",
+                    "inline": false,
+                    "replaceExisting": false,
+                    "blankLineAfterMatchMode": "auto",
+                    "promptHeading": false
+                  },
+                  "insertBefore": {
+                    "enabled": false,
+                    "before": "",
+                    "createIfNotFound": false,
+                    "createIfNotFoundLocation": "top"
+                  },
+                  "newLineCapture": {
+                    "enabled": false,
+                    "direction": "below"
+                  },
+                  "prepend": false,
+                  "task": false,
+                  "openFile": false,
+                  "fileOpening": {
+                    "location": "tab",
+                    "direction": "vertical",
+                    "mode": "default",
+                    "focus": true
+                  },
+                  "templater": {
+                    "afterCapture": "none"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompt": "single-line",
+  "persistInputPromptDrafts": true,
+  "useSelectionAsCaptureValue": true,
+  "namePastedImagesAfterNoteTitle": false,
+  "searchNestedChoices": true,
+  "templateFolderLauncherRow": "bottom",
+  "devMode": false,
+  "templateFolderPaths": [],
+  "announceUpdates": "major",
+  "version": "2.37.1",
+  "globalVariables": {},
+  "onePageInputEnabled": false,
+  "disableOnlineFeatures": true,
+  "enableUriCallbacks": false,
+  "enableRibbonIcon": false,
+  "showCaptureNotification": true,
+  "showInputCancellationNotification": false,
+  "enableTemplatePropertyTypes": false,
+  "dateAliases": {
+    "t": "today",
+    "tm": "tomorrow",
+    "yd": "yesterday",
+    "nw": "next week",
+    "nm": "next month",
+    "ny": "next year",
+    "lw": "last week",
+    "lm": "last month",
+    "ly": "last year"
+  },
+  "showDateCalendar": true,
+  "ai": {
+    "defaultModel": "Ask me",
+    "defaultSystemPrompt": "As an AI assistant within Obsidian, your primary goal is to help users manage their ideas and knowledge more effectively. Format your responses using Markdown syntax. Please use the [[Obsidian]] link format. You can write aliases for the links by writing [[Obsidian|the alias after the pipe symbol]]. To use mathematical notation, use LaTeX syntax. LaTeX syntax for larger equations should be on separate lines, surrounded with double dollar signs ($$). You can also inline math expressions by wrapping it in $ symbols. For example, use $$w_{ij}^{\\text{new}}:=w_{ij}^{\\text{current}}+\\eta\\cdot\\delta_j\\cdot x_{ij}$$ on a separate line, but you can write \"($\\eta$ = learning rate, $\\delta_j$ = error term, $x_{ij}$ = input)\" inline.",
+    "promptTemplatesFolderPath": "",
+    "showAssistant": true,
+    "providers": [
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "endpoint": "https://api.openai.com/v1",
+        "kind": "openai",
+        "apiKey": "",
+        "models": [
+          {
+            "name": "gpt-5.5",
+            "maxTokens": 1050000,
+            "maxOutputTokens": 128000,
+            "supportsTemperature": false
+          },
+          {
+            "name": "gpt-5.4",
+            "maxTokens": 1050000,
+            "maxOutputTokens": 128000,
+            "supportsTemperature": false
+          },
+          {
+            "name": "gpt-5.4-mini",
+            "maxTokens": 400000,
+            "maxOutputTokens": 128000,
+            "supportsTemperature": false
+          },
+          {
+            "name": "gpt-5.4-nano",
+            "maxTokens": 400000,
+            "maxOutputTokens": 128000,
+            "supportsTemperature": false
+          },
+          {
+            "name": "gpt-4.1",
+            "maxTokens": 1047576,
+            "maxOutputTokens": 32768,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gpt-4.1-mini",
+            "maxTokens": 1047576,
+            "maxOutputTokens": 32768,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gpt-4o",
+            "maxTokens": 128000,
+            "maxOutputTokens": 16384,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gpt-4o-mini",
+            "maxTokens": 128000,
+            "maxOutputTokens": 16384,
+            "supportsTemperature": true
+          },
+          {
+            "name": "o3",
+            "maxTokens": 200000,
+            "maxOutputTokens": 100000,
+            "supportsTemperature": false
+          },
+          {
+            "name": "o4-mini",
+            "maxTokens": 200000,
+            "maxOutputTokens": 100000,
+            "supportsTemperature": false
+          }
+        ],
+        "autoSyncModels": true,
+        "modelSource": "modelsDev"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini",
+        "endpoint": "https://generativelanguage.googleapis.com",
+        "kind": "gemini",
+        "apiKey": "",
+        "models": [
+          {
+            "name": "gemini-3.5-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.1-pro-preview",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.1-flash-lite",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3-pro-preview",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3-flash-preview",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-pro",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-flash-lite",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          }
+        ],
+        "autoSyncModels": true,
+        "modelSource": "modelsDev"
+      }
+    ],
+    "confirmToolCalls": "destructive"
+  },
+  "migrations": {
+    "migrateToMacroIDFromEmbeddedMacro": true,
+    "useQuickAddTemplateFolder": true,
+    "incrementFileNameSettingMoveToDefaultBehavior": true,
+    "consolidateFileExistsBehavior": true,
+    "repairTemplateFileExistsBehavior": true,
+    "mutualExclusionInsertAfterAndWriteToBottomOfFile": true,
+    "setVersionAfterUpdateModalRelease": true,
+    "addDefaultAIProviders": true,
+    "removeMacroIndirection": true,
+    "migrateFileOpeningSettings": true,
+    "backfillFileOpeningDefaults": true,
+    "setProviderModelDiscoveryMode": true,
+    "migrateProviderApiKeysToSecretStorage": true,
+    "migrateToMultipleTemplateFolders": true,
+    "refreshStaleDefaultModelSeeds": true,
+    "pinAiModelRefs": true
+  }
+}
